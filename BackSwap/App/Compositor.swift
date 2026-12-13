@@ -102,7 +102,7 @@ final class Compositor {
         var bg: CIImage
         if s.background == .blur {
             let fill = FramingMath.aspectFill(content: Double(fw), Double(fh), in: Double(cw), Double(ch))
-            let r = FramingMath.blurRadius(strength: s.blurStrength, canvasShortSide: min(cw, ch))
+            let r = VideoMath.blurRadius(strength: s.blurStrength, canvasShortSide: min(cw, ch))
             bg = frame.placed(in: FramingMath.flipped(fill, canvasHeight: ch).cg)
                 .clampedToExtent().applyingGaussianBlur(sigma: r).cropped(to: canvasRect)
         } else if let img = (s.background == .video ? l.videoBackground : l.staticBackground) {
